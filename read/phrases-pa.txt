@@ -1,0 +1,83 @@
+# Reading speed, level 5: short sentences, shown at your pace, then hidden. One per line: text | English meaning.
+# Near-miss meanings are written as {right|wrong|wrong}; the first in each {} is right (sched.js rdSlots).
+# Written by Claude for this app (22 Dec 2026), checked by scripts/read_test.js. Not from any outside source.
+ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ? | {How|Where} are {you|they}?
+ਮੈਂ ਠੀਕ ਹਾਂ। | {I am|We are} {fine|tired}.
+ਇਹ ਮੇਰਾ ਘਰ ਹੈ। | This is {my|your} {house|shop}.
+ਪਾਣੀ ਠੰਢਾ ਹੈ। | The {water|tea} is {cold|hot}.
+ਮੈਨੂੰ ਚਾਹ ਪਸੰਦ ਹੈ। | {I like|We like} {tea|milk}.
+ਅਸੀਂ ਕੱਲ੍ਹ ਅੰਮ੍ਰਿਤਸਰ ਜਾਵਾਂਗੇ। | {We|They} will go to Amritsar {tomorrow|today}.
+ਉਹ ਕਿਤਾਬ ਪੜ੍ਹ ਰਹੀ ਹੈ। | She is {reading|buying} a {book|newspaper}.
+ਬੱਚੇ ਬਾਹਰ ਖੇਡ ਰਹੇ ਹਨ। | The children are {playing|sitting} {outside|inside}.
+ਅੱਜ ਬਹੁਤ ਗਰਮੀ ਹੈ। | It is very {hot|cold} {today|here}.
+ਖਾਣਾ ਤਿਆਰ ਹੈ। | The {food|tea} is {ready|cold}.
+ਮੇਰੇ ਕੋਲ ਸਮਾਂ ਨਹੀਂ ਹੈ। | {I|We} don't have {time|money}.
+ਦਰਵਾਜ਼ਾ ਬੰਦ ਕਰੋ। | {Close|Open} the {door|window}.
+ਤੂੰ ਕਿੱਥੇ ਜਾ ਰਿਹਾ ਹੈਂ? | {Where|Why} are you {going|sitting}?
+ਮੈਂ ਬਾਜ਼ਾਰੋਂ ਆ ਰਿਹਾ ਹਾਂ। | I am {coming from|going to} the {market|station}.
+ਉਸ ਦੀ ਭੈਣ ਡਾਕਟਰ ਹੈ। | His {sister|brother} is a {doctor|teacher}.
+ਮੀਂਹ ਪੈਣ ਲੱਗ ਪਿਆ। | It has {started|stopped} {raining|snowing}.
+ਕਿਰਪਾ ਕਰਕੇ ਹੌਲੀ ਬੋਲੋ। | Please {speak|walk} {slowly|quickly}.
+ਮੈਨੂੰ ਥੋੜ੍ਹੀ ਪੰਜਾਬੀ ਆਉਂਦੀ ਹੈ। | I know {a little|no} {Punjabi|English}.
+ਇਹ ਕਿੰਨੇ ਦਾ ਹੈ? | {How much|What} is {this|that}?
+ਸਟੇਸ਼ਨ ਇੱਥੋਂ ਦੂਰ ਹੈ। | The {station|market} is {far from|near} here.
+ਮਾਂ ਰਸੋਈ ਵਿੱਚ ਹੈ। | {Mother|Father} is in the {kitchen|room}.
+ਮੈਂ ਹਰ ਰੋਜ਼ ਸਵੇਰੇ ਤੁਰਦਾ ਹਾਂ। | I walk every {morning|evening}{.| with him.}
+ਸਾਡੀ ਗੱਡੀ ਨਵੀਂ ਹੈ। | Our {car|house} is {new|old}.
+ਕੱਲ੍ਹ ਛੁੱਟੀ ਹੈ। | {Tomorrow|Today} is a {holiday|wedding}.
+ਫ਼ੋਨ ਮੇਜ਼ ਉੱਤੇ ਹੈ। | The {phone|book} is {on|under} the table.
+ਮੈਨੂੰ ਭੁੱਖ ਲੱਗੀ ਹੈ। | {I am|He is} {hungry|thirsty}.
+ਤੁਸੀਂ ਕੀ ਕਰਦੇ ਹੋ? | {What|Why} do you {do|eat}?
+ਉਹ ਬਹੁਤ ਵਧੀਆ ਗਾਉਂਦਾ ਹੈ। | He {sings|dances} very {well|badly}.
+ਦੁਕਾਨ ਦਸ ਵਜੇ ਖੁੱਲ੍ਹਦੀ ਹੈ। | The shop {opens|closes} at {ten|two}.
+ਮੇਰੇ ਦੋ ਭਰਾ ਹਨ। | I have {two|three} {brothers|sisters}.
+ਇਹ ਰਸਤਾ ਸਹੀ ਹੈ। | This is the {right|wrong} {way|answer}.
+ਦਾਦੀ ਕਹਾਣੀ ਸੁਣਾ ਰਹੀ ਹੈ। | {Grandmother|Mother} is telling a {story|lie}.
+ਅਸੀਂ ਇਕੱਠੇ ਖਾਣਾ ਖਾਵਾਂਗੇ। | We will {eat|go} {together|later}.
+ਅਸਮਾਨ ਨੀਲਾ ਹੈ। | The {sky|sea} is {blue|black}.
+ਮੈਂ ਉਸ ਨੂੰ ਕੱਲ੍ਹ ਵੇਖਿਆ। | I {saw|called} him {yesterday|today}.
+ਫ਼ਿਕਰ ਨਾ ਕਰੋ। | {Don't worry|Don't cry}{.| today.}
+ਬੱਸ ਆ ਗਈ। | The {bus|train} has {come|left}.
+ਦੁੱਧ ਗਰਮ ਕਰੋ। | {Heat|Drink} the {milk|water}.
+ਉਸ ਨੇ ਖਿੜਕੀ ਖੋਲ੍ਹੀ। | She {opened|closed} the {window|door}.
+ਮੈਨੂੰ ਥੋੜ੍ਹਾ ਪਾਣੀ ਚਾਹੀਦਾ ਹੈ। | I want {a little|a lot of} {water|milk}.
+ਇੱਥੇ ਬੈਠੋ। | {Sit|Stand} {here|there}.
+ਅੱਜ ਮੌਸਮ ਚੰਗਾ ਹੈ। | The {weather|food} is {nice|bad} today.
+ਉਹ ਪਿੰਡ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ। | They {live|work} in the {village|city}.
+ਮੈਂ ਤੁਹਾਡੀ ਮਦਦ ਕਰਾਂਗਾ। | {I will|We will} {help|call} you.
+ਕਿਤਾਬ ਬਹੁਤ ਦਿਲਚਸਪ ਹੈ। | The {book|film} is very {interesting|long}.
+ਛੇ ਵੱਜ ਗਏ ਹਨ। | It is {six|nine} o'clock{.| already.}
+ਮੇਰੀ ਗੱਲ ਸੁਣੋ। | {Listen to|Help} {me|him}.
+ਸਾਰੇ ਆ ਗਏ। | {Everyone|Nobody} has {come|eaten}.
+ਫਿਰ ਮਿਲਾਂਗੇ। | We'll {meet|talk} {again|tomorrow}.
+ਇਹ ਕੀ ਹੈ? | {What|Who} is {this|that}?
+ਉਹ ਕੌਣ ਹੈ? | {Who|Where} is {he|the boy}?
+ਤੁਹਾਡਾ ਨਾਂ ਕੀ ਹੈ? | What is {your|his} {name|work}?
+ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ? | {Where|Why} do you {live|work} there?
+ਮੈਂ ਸ਼ਹਿਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹਾਂ। | I {live|work} in the {city|village}.
+ਮੈਂ ਘਰ ਜਾ ਰਿਹਾ ਹਾਂ। | {I am|We are} going {home|to the shop}.
+ਉਹ ਚਾਹ ਪੀ ਰਹੇ ਹਨ। | {They are|We are} drinking {tea|water}.
+ਮੁੰਡਾ ਰੋਟੀ ਖਾ ਰਿਹਾ ਹੈ। | The {boy|girl} is eating {a chapati|rice}.
+ਕੁੜੀ ਦੁੱਧ ਪੀ ਰਹੀ ਹੈ। | The {girl|boy} is drinking {milk|water}.
+ਬੱਚਾ ਰੋ ਰਿਹਾ ਹੈ। | The {child|man} is {crying|laughing}.
+ਕੁੱਤਾ ਬਾਹਰ ਹੈ। | The {dog|cat} is {outside|inside}.
+ਮੇਰਾ ਸਿਰ ਦੁਖਦਾ ਹੈ। | My {head|stomach} {hurts|doesn't hurt}.
+ਉਸ ਨੂੰ ਬੁਖ਼ਾਰ ਹੈ। | {He has|I have} a {fever|cold}.
+ਹਸਪਤਾਲ ਕਿੱਥੇ ਹੈ? | Where is the {hospital|station}{?| road?}
+ਦਾਲ ਵਿੱਚ ਲੂਣ ਘੱਟ ਹੈ। | There is too little {salt|chilli} in the {dal|curry}.
+ਇਹ ਬਹੁਤ ਮਹਿੰਗਾ ਹੈ। | This is very {expensive|cheap|small|spicy}.
+ਮੈਂ ਘਰ ਜਾਣਾ ਹੈ। | I want to go {home|outside}{.| now.}
+ਮੈਂ ਪੰਜਾਬੀ ਸਿੱਖ ਰਿਹਾ ਹਾਂ। | {I am|We are} learning {Punjabi|English}.
+ਮੈਂ ਪੰਜਾਬੀ ਪੜ੍ਹ ਸਕਦਾ ਹਾਂ। | I can {read|speak} {Punjabi|English}.
+ਅੱਜ ਸੋਮਵਾਰ ਹੈ। | {Today|Tomorrow} is {Monday|Sunday}.
+ਅੱਜ ਮੇਰਾ ਜਨਮਦਿਨ ਹੈ। | Today is {my|his} {birthday|wedding}.
+ਫ਼ਿਲਮ ਚੰਗੀ ਸੀ। | The {film|food} was {good|bad}.
+ਮੇਰੀ ਚਾਬੀ ਕਿੱਥੇ ਹੈ? | Where is my {key|bag}{?| now?}
+ਮੈਨੂੰ ਨਹੀਂ ਪਤਾ। | {I don't|He doesn't} know{.| yet.}
+ਮੈਂ ਭੁੱਲ ਗਿਆ। | {I|He} {forgot|remembered}.
+ਮੈਂ ਥੱਕ ਗਿਆ ਹਾਂ। | {I am|He is} {tired|hungry}.
+ਮਹਿਮਾਨ ਆ ਗਏ ਹਨ। | The {guests|children} have {come|left}.
+ਅੱਜ ਬਹੁਤ ਕੰਮ ਹੈ। | There is {a lot of|no} work {today|tomorrow}.
+ਬਾਹਰ ਮੀਂਹ ਪੈ ਰਿਹਾ ਹੈ। | It is {raining|windy} {outside|again}.
+ਕਮਰਾ ਸਾਫ਼ ਹੈ। | The {room|kitchen} is {clean|dirty}.
+ਇੱਥੇ ਕੋਈ ਨਹੀਂ ਹੈ। | There is {no one|someone} {here|there}.
