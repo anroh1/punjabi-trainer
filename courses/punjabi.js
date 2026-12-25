@@ -135,8 +135,11 @@ function lgVocab(spec){if(!spec||!spec.length)return;if(!STR.V)STR.V='Vocabulary
     const g1=(x,n)=>mcq(sayQ(x[0],`${LG.sc(x[0])}: what does it mean?`),x[1],n===0?far(x[1]):others(x[1],M),[`${LG.sc(x[0])} (${rm(LG.rom(x[0]))}) = ${x[1]}.`]),
       g2=x=>mcq(`Which is <b>${lgAsk(x[1],x[0])}</b>?`,LG.sc(x[0]),others(x[0],S,allR.filter(r=>r[1]===x[1]).map(r=>r[0]),far2(x)).map(w=>LG.sc(w)),[`${x[1]} = ${LG.sc(x[0])} (${rm(LG.rom(x[0]))}).`]);
     const kp=[{n:'Word → meaning',t:`New words for <b>${Y.n}</b>. Learn these first: the lesson uses them. Tap a word to hear it.${table}`,noEx:1,list:table,items:W,cover:2,gi:g1,g:()=>g1(pick(W),0)},
-      {n:'Meaning → word',t:`Now the other way: pick the ${LG.name} for the meaning.${table}`,noEx:1,list:table,items:W,cover:1,gi:g2,g:()=>g2(pick(W))}];
-    T.splice(y,0,{id:v.id,s:'V',n:v.n,pre:v.pre.slice(),enc:{},vocab:1,fo:v.f,chk:'You know every word in the list, both ways.',kp})}}
+      {n:'Meaning → word',t:`Now the other way: pick the ${LG.name} for the meaning.${table}`,noEx:1,list:table,items:W,cover:W.length<=4?2:1,gi:g2,g:()=>g2(pick(W))}];
+    T.splice(y,0,{id:v.id,s:'V',n:v.n,nb:/^Words: /.test(v.n)?v.n.slice(7).split(' · ')[0].replace(/( [\[(]\d+(\/| of )\d+[\])])+$/,''):'',pre:v.pre.slice(),enc:{},vocab:1,fo:v.f,kp})}
+  // titles: "Words for C4 Present tense (2/5)". The spec's name gives the exact lesson the words are for ("… · Simple present endings"), which read as
+  // if the word lesson taught that; so only the topic is named, and all its word lessons are numbered in course order
+  const G={};for(const t of T)if(t.nb)(G[t.nb]=G[t.nb]||[]).push(t);for(const [b,l] of Object.entries(G))l.forEach((t,i)=>t.n=`Words for ${b}${l.length>1?` (${i+1}/${l.length})`:''}`)}
 globalThis.EXT=Object.assign(globalThis.EXT||{},{teach:lgTeachWords,fb:lgFbSay});
 
 // ---------- produced grammar answers (22 Dec 2026) ----------
@@ -2070,9 +2073,12 @@ function click(e){const b=e.target.closest('[data-st]');if(!b||!c)return;const a
 function mark(i){if(D)D.querySelectorAll('.stln').forEach(x=>x.classList.toggle('now',+x.dataset.l===i))}
 const card=(s,n)=>{const r=(S.st||{})[s.id];return `<button class="task" data-story="${s.id}"><span class="th"><span class="tt"><span class="ic" aria-hidden="true">👂</span>Story</span><span class="tx">${r?`${r.ok}/${r.tot}`:n?ST_XP+' XP':'new'}</span></span><span class="tname">${esc(s.en)}${s.long?' · full story':''}</span></button>`};
 EXT.optional=(prev=>(...a)=>{const s=typeof NT!=='undefined'&&NT&&NT.type==='quiz'?null:stNext();return (s?card(s,1):'')+(prev?prev(...a)||'':'')})(EXT.optional);
+// the next closed story and the lessons it waits for, so stories can be found before the first one opens
+function locked(){const st=S.st||{},L=stAll().filter(s=>!st[s.id]&&!stOpen(s)).map(s=>[s,[...new Set((s.after||[]).flatMap(stLast))].filter(i=>!learned(i))])[0];if(!L)return '';
+  const n=[...new Set(L[1].map(i=>TOP[i].n.split(' · ')[0].replace(/( \(\d+\/\d+\))+$/,'')))],any=shown().length;return `<div class="task" style="cursor:default"><span class="th"><span class="tt"><span class="ic" aria-hidden="true">👂</span>${any?'Next story':'Stories'}</span></span><span class="note">${any?'Opens':'The first one opens'} after ${n.slice(0,3).join(', ')}${n.length>3?` and ${n.length-3} more`:''}</span></div>`}
 const shown=()=>{const st=S.st||{};return stAll().filter(s=>st[s.id]||stOpen(s))};
 EXT.phubCount=(prev=>(k,...a)=>(+(prev?prev(k,...a):0)||0)+(k==='listen'?shown().length:0))(EXT.phubCount);
-EXT.phub=(prev=>(k,...a)=>{const p=prev?prev(k,...a)||'':'';return k!=='listen'?p:p+shown().sort((a,b)=>((S.st||{})[a.id]?1:0)-((S.st||{})[b.id]?1:0)).map(s=>card(s,1)).join('')})(EXT.phub);
+EXT.phub=(prev=>(k,...a)=>{const p=prev?prev(k,...a)||'':'';return k!=='listen'?p:p+shown().sort((a,b)=>((S.st||{})[a.id]?1:0)-((S.st||{})[b.id]?1:0)).map(s=>card(s,1)).join('')+locked()})(EXT.phub);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-story]');if(!b)return;e.preventDefault();e.stopPropagation();open(b.dataset.story)},true);
 globalThis.stOpenStory=open;
 // ---------- Hands-free: hear the English, say it, hear the answer (Practice hub → Speaking) ----------
