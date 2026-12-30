@@ -506,7 +506,6 @@ function paGenItem(x,n){const why=GNAME[x[1]]+(x[3]===GNAME[x[1]]?'':': '+x[3]);
   const o=shuf([...PA_TRAPX.slice(0,(Math.floor(PA_TRAPX.indexOf(x)/6)+1)*6),...PA_REG].filter(y=>y[1]!==x[1]));return paQ(`Which of these nouns is <b>${GNAME[x[1]]}</b>?`,x[0],o.map(y=>y[0]),[`${pa(x[0])} (${x[2]}) is ${why}.`])}
 const PA_TRAPX=(()=>{const g=['m','f'].map(x=>PA_TRAP.filter(y=>y[1]===x)),o=[];for(let i=0;o.length<PA_TRAP.length;i++)g.forEach(a=>a[i]&&o.push(a[i]));return o})();
 const PA_LOOK=[['ਸ','ਮ'],['ਖ','ਥ'],['ਪ','ਧ'],['ਟ','ਠ'],['ਤ','ਭ'],['ਘ','ਅ'],['ਗ','ਰ'],['ਫ','ਢ'],['ਡ','ੜ'],['ਉ','ਓ']];
-const PA_SOUNDP=[['ਕ','ਖ'],['ਚ','ਛ'],['ਟ','ਤ'],['ਠ','ਥ'],['ਡ','ਦ'],['ਣ','ਨ'],['ਪ','ਫ'],['ਡ','ੜ'],['ਸ','ਸ਼'],['ਜ','ਜ਼'],['ਫ','ਫ਼']];
 
 // ---------- topics ----------
 const T=[
@@ -1336,7 +1335,6 @@ const RD_SC={
 const RD_IDS=['deva','guru','gujr'];
 const rdC=(sc,o)=>String.fromCodePoint(RD_SC[sc].base+o);
 const rdOff=(ch,sc)=>{const c=ch.codePointAt(0)-RD_SC[sc].base;return c>=0&&c<0x80?c:-1};
-const rdScriptOf=s=>{for(const ch of s){const c=ch.codePointAt(0);for(const k of RD_IDS){const b=RD_SC[k].base;if(c>=b&&c<b+0x80)return k}}return null};
 
 // ---------- offsets shared by all three blocks ----------
 const RD_O={cand:0x01,anu:0x02,vis:0x03,nukta:0x3C,vir:0x4D,
@@ -1437,7 +1435,6 @@ const RD_LOOK={
   guru:[['ਘ','ਧ'],['ਪ','ਧ'],['ਘ','ਪ'],['ਮ','ਸ'],['ਬ','ਥ'],['ਤ','ਭ'],['ਡ','ੜ'],['ਙ','ਞ'],['ਯ','ਖ'],['ਟ','ਠ'],['ਸ','ਸ਼'],['ਜ','ਜ਼'],['ਲ','ਲ਼'],['ਖ','ਖ਼'],['ਗ','ਗ਼'],['ਫ','ਫ਼'],['ਇ','ਈ'],['ਉ','ਊ'],['ਏ','ਐ'],['ਓ','ਔ']],
   gujr:[['ઘ','ધ'],['ભ','મ'],['પ','ષ'],['ટ','ઠ'],['ડ','ઢ'],['ક','ફ'],['ળ','લ'],['બ','વ'],['દ','ડ'],['ય','થ'],['ત','ભ'],['ગ','ર'],['ણ','ન'],['શ','સ'],['ચ','છ'],['જ','ઝ'],['ઇ','ઈ'],['ઉ','ઊ'],['એ','ઐ'],['ઓ','ઔ']]};
 // matra look-alikes (for L2 distractors: same consonant, a near vowel sign)
-const RD_MAT_LOOK=[[0x3F,0x40],[0x41,0x42],[0x47,0x48],[0x4B,0x4C],[0x3E,0x4B]];
 function rdLookOf(s,sc){const n=rdNorm(s),o=new Set;for(const [a,b] of RD_LOOK[sc].map(p=>p.map(rdNorm))){if(a===n)o.add(b);if(b===n)o.add(a)}return [...o]}
 
 
@@ -1510,7 +1507,6 @@ function rdConf(R,sc){const out={};for(const d of Object.values(R.dev))for(const
 function rdDayStats(R){const out={};for(const d of Object.values(R.dev))for(const [k,x] of Object.entries(d.day||{})){const y=out[k]||(out[k]={n:0,ok:0,ms:[]});y.n+=x.n;y.ok+=x.ok;y.ms.push(...x.ms)}return out}
 const rdMedian=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),h=s.length>>1;return s.length%2?s[h]:(s[h-1]+s[h])/2};
 // rolling median latency for one script + level: the last 60 good answers across days
-function rdRollMed(R,sc,lv){const D=rdDayStats(R),ks=Object.keys(D).filter(k=>k.endsWith(`|${sc}|${lv}`)).sort().reverse(),ms=[];for(const k of ks){ms.push(...D[k].ms);if(ms.length>=60)break}return rdMedian(ms.slice(0,60))}
 
 // ---- recording one answer (phase 2's scheduler fills in d/i/f; this records the facts) ----
 // focus tracking: an answer that started while the page was hidden or lost focus is an outlier
@@ -1534,7 +1530,6 @@ const rdTx=(mode,f)=>rdDb().then(db=>new Promise((ok,no)=>{const tx=db.transacti
 function rdLogAdd(rec){return rdTx('readwrite',st=>st.put(rec)).catch(()=>{})}
 function rdLogAll(){return rdTx('readonly',st=>st.getAll())}
 function rdLogDel(recs){return rdTx('readwrite',st=>{for(const r of recs)st.delete([r.t,r.id])}).catch(()=>{})}
-function rdLogClear(){return rdTx('readwrite',st=>st.clear())}
 
 // ---- placement checks: list them (from this device's log) and remove one ----
 // A check is a run of placement answers in one script with no gap over 15 minutes.
@@ -1802,8 +1797,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .rdopt kbd{font-size:.6em;opacity:.8;font-family:system-ui}.rdopt.ok{background:color-mix(in srgb,var(--good) 22%,var(--bg));border-color:var(--good)}.rdopt.no{background:color-mix(in srgb,var(--bad) 22%,var(--bg));border-color:var(--bad)}
 .rdbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.92em;opacity:.9}
 .rdfb{min-height:3.2em;text-align:center;margin-top:12px}.rdfb .big{font-size:1.6em}
-.rdnext{width:100%;min-height:56px;margin-top:8px}.rdsmall{font-size:.88em;opacity:.8}.rdrom{font-size:1.4em;text-align:center;margin:6px 0}.rdgl{text-align:center;opacity:.85}
-.rdmark{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.rdmark .btn{min-height:64px;font-size:1.1em}
+.rdnext{width:100%;min-height:56px;margin-top:8px}.rdsmall{font-size:.88em;opacity:.8}.rdrom{font-size:1.4em;text-align:center;margin:6px 0}
 .rdkey td{padding:3px 8px 3px 0;vertical-align:top}.rdnote{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
 .rdst{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.rdst h4{margin:2px 0 6px;font-size:1.15em}.rdlvl{font-size:.85em;opacity:.75}
 .rdchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rdchip{border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-width:2.2em;text-align:center}.rdchip.m{border-color:#3fb36b;background:#1f5f3a55}.rdchip.s{border-style:dashed}
