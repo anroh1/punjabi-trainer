@@ -307,7 +307,7 @@ const paPl=k=>k==='2p'||k==='1p'||k==='3p';
 // English subject, and a cue for what English doesn't show
 const enS=(p,f)=>({'1s':'I','2s':'you','2p':'you','3s':f?'she':'he','1p':'we','3p':'they'})[p.k];
 const enBe=p=>p.k==='1s'?'am':p.k==='3s'?'is':'are';
-const enCue=(p,f)=>({'1s':` (said by a ${f?'woman':'man'})`,'2s':` (to a ${f?'girl':'boy'}, ਤੂੰ)`,'2p':' (to your grandfather)','1p':f?' (a group of women)':' (men, or a mixed group)','3p':f?' (a group of women)':' (men, or a mixed group)'})[p.k]||'';
+const enCue=(p,f)=>({'1s':` (said by a ${f?'woman':'man'})`,'2s':` (to a ${f?'girl':'boy'}, ਤੂੰ)`,'2p':' (to your grandfather)','3s':f?' (a girl)':' (a boy)','1p':f?' (a group of women)':' (men, or a mixed group)','3p':f?' (a group of women)':' (men, or a mixed group)'})[p.k]||'';
 const paF=p=>p.k==='2p'?false:Math.random()<.5;
 // g stem · p present stem · f3 future "they"
 const PA_V=[
@@ -456,9 +456,9 @@ function paAllAudio(){PA_MP.forEach(p=>{paFile(p[0]);paFile(p[2])});PA_L2.forEac
 const asQ=(o,pre='')=>mcq(pre+o.q,o.c,shuf([...new Set(o.w)].filter(x=>x!==o.c)).slice(0,3),o.steps);
 const SAY='Say it in Punjabi: ';
 function genC1(){const p=pickPr(),f=paF(p),c=pick([['ਘਰ ਵਿੱਚ','at home'],['ਖ਼ੁਸ਼','happy'],['ਤਿਆਰ','ready'],['ਇੱਥੇ','here'],['ਉੱਥੇ','there'],['ਬਿਮਾਰ','ill'],['ਠੀਕ','fine']]),neg=Math.random()<.4;
-  const right=`${p.pa} ${c[0]} ${neg?'ਨਹੀਂ ':''}${PA_AUX[p.k]}`,E=`${paCap(enS(p,f))} ${enBe(p)}${neg?' not':''} ${c[1]}.${p.k==='2s'?' (to a friend)':p.k==='2p'?' (to an elder)':''}`;
+  const right=`${p.pa} ${c[0]} ${neg?'ਨਹੀਂ ':''}${PA_AUX[p.k]}`,E=`${paCap(enS(p,f))} ${enBe(p)}${neg?' not':''} ${c[1]}.${p.k==='2s'?' (to a friend)':p.k==='2p'?' (to an elder)':p.k==='3s'?(f?' (a girl)':' (a boy)'):''}`;
   const other=[...new Set(Object.values(PA_AUX))].filter(a=>a!==PA_AUX[p.k]);
-  const w=neg?[`${p.pa} ਨਹੀਂ ${c[0]} ${PA_AUX[p.k]}`,`${p.pa} ${c[0]} ${PA_AUX[p.k]} ਨਹੀਂ`,`${p.pa} ${c[0]} ਨਹੀਂ ${pick(other)}`]:other.map(a=>`${p.pa} ${c[0]} ${a}`);
+  const w=neg?[`${p.pa} ਨਹੀਂ ${c[0]} ${PA_AUX[p.k]}`,`${p.pa} ਨਹੀਂ ${PA_AUX[p.k]} ${c[0]}`,`${p.pa} ${c[0]} ਨਹੀਂ ${pick(other)}`]:other.map(a=>`${p.pa} ${c[0]} ${a}`);
   return {q:`${SAY}<b>${E}</b>`,c:right,w,steps:[`${pa(p.pa)}${p.k==='3p'?' (they)':''} takes ${pa(PA_AUX[p.k])}.${neg?` "Not" is ${pa('ਨਹੀਂ')}, just before the verb.`:''}`,`${pa(right)} (${rm(paRom(right))}).`]}}
 const whyEnd=(k,f)=>f?(paPl(k)?'A group of women: -ੀਆਂ':'A woman or girl: -ੀ'):paPl(k)?'Several people, or respect: -ੇ':'A man or boy: -ਾ';
 function genC4(){const v=pick(PA_V),p=pickPr(),f=paF(p),right=`${p.pa} ${v.o} ${paPres(v,p.k,f)}`;
@@ -475,7 +475,7 @@ function genC5t(){const o=pick(PA_OBJ),s=pick(PA_ERGS),P=PA_TPP[o[3]],vf=P[GI[o[
   return {q:`${SAY}<b>${s[1]} ${o[1]}.</b>${s[2]}`,c:right,w,steps:[third?`Past with an object: he, she, they and names take ${pa('ਨੇ')}.`:`${pa(s[0])} never takes ${pa('ਨੇ')}.`,`The verb agrees with the <b>object</b>: ${pa(o[0])} is ${GLONG[o[2]]}, so ${pa(vf)}.`,`${pa(right)}.`]}}
 // past without an object: [m, f, m pl, f pl]
 const PA_INTR=[[['ਆਇਆ','ਆਈ','ਆਏ','ਆਈਆਂ'],'came',['ਘਰ','home']],[['ਗਿਆ','ਗਈ','ਗਏ','ਗਈਆਂ'],'went',['ਬਾਜ਼ਾਰ','to the market']],[['ਬੈਠਾ','ਬੈਠੀ','ਬੈਠੇ','ਬੈਠੀਆਂ'],'sat',['ਬਾਹਰ','outside']],[['ਉੱਠਿਆ','ਉੱਠੀ','ਉੱਠੇ','ਉੱਠੀਆਂ'],'got up',['ਛੇਤੀ','early']],[['ਸੁੱਤਾ','ਸੁੱਤੀ','ਸੁੱਤੇ','ਸੁੱਤੀਆਂ'],'slept',['ਦੇਰ ਨਾਲ','late']],[['ਹੱਸਿਆ','ਹੱਸੀ','ਹੱਸੇ','ਹੱਸੀਆਂ'],'laughed',['ਬਹੁਤ','a lot']]];
-const PA_ISUB=[['ਮੈਂ','I','m',' (said by a man)'],['ਮੈਂ','I','f',' (said by a woman)'],['ਤੂੰ','You','m',' (to a boy)'],['ਤੂੰ','You','f',' (to a girl)'],['ਉਹ','He','m',''],['ਉਹ','She','f',''],['ਅਸੀਂ','We','mp',' (men, or a mixed group)'],['ਅਸੀਂ','We','fp',' (a group of women)'],['ਤੁਸੀਂ','You','mp',' (to your grandfather)'],['ਉਹ','They','mp',' (men, or a mixed group)'],['ਕੁੜੀਆਂ','The girls','fp',''],['ਅਮਨ','Aman','m',' (a man)']];
+const PA_ISUB=[['ਮੈਂ','I','m',' (said by a man)'],['ਮੈਂ','I','f',' (said by a woman)'],['ਤੂੰ','You','m',' (to a boy)'],['ਤੂੰ','You','f',' (to a girl)'],['ਉਹ','He','m',' (a boy)'],['ਉਹ','She','f',' (a girl)'],['ਅਸੀਂ','We','mp',' (men, or a mixed group)'],['ਅਸੀਂ','We','fp',' (a group of women)'],['ਤੁਸੀਂ','You','mp',' (to your grandfather)'],['ਉਹ','They','mp',' (men, or a mixed group)'],['ਕੁੜੀਆਂ','The girls','fp',''],['ਅਮਨ','Aman','m',' (a boy)']];
 function genC5i(){const v=pick(PA_INTR),s=pick(PA_ISUB),a=Math.random()<.6?v[2]:null,vf=v[0][GI[s[2]]];
   const right=`${s[0]} ${a?a[0]+' ':''}${vf}`,w=v[0].filter(x=>x!==vf).map(x=>`${s[0]} ${a?a[0]+' ':''}${x}`);
   return {q:`${SAY}<b>${s[1]} ${v[1]}${a?' '+a[1]:''}.</b>${s[3]}`,c:right,w,steps:[`No object, so the verb agrees with the subject: ${GLONG[s[2]]}${s[0]==='ਤੁਸੀਂ'?' (respect)':''} → ${pa(vf)}.`,`${pa(right)}.`]}}
@@ -495,7 +495,7 @@ function paReadItem(w,n,pool){if(n%2===0)return paWordRomQ(w,pool);const r=paRom
   return paQ(`Which spelling says ${rm(r)}?`,w,[...paMut(w),...shuf(pool)].filter(x=>x!==w&&paRom(x)!==r),[`${rm(r)} = ${pa(w)}.`])}
 const readKP=(n,t,ws,pool,cover=1)=>ckp(n,t,ws,(w,k)=>paReadItem(w,k,pool),cover);
 // words that can share a meaning: never offered as wrong answers for each other (ਅੱਛਾ is also used for "good")
-const PA_CLOSE=[['ਅੱਛਾ','ਚੰਗਾ']],paClose=(a,b)=>PA_CLOSE.some(c=>c.includes(a)&&c.includes(b));
+const PA_CLOSE=[['ਅੱਛਾ','ਚੰਗਾ'],['ਪੁੱਤ','ਪੁੱਤਰ']],paClose=(a,b)=>PA_CLOSE.some(c=>c.includes(a)&&c.includes(b));
 const paMean=v=>v[1]+(v[2]?` (${v[2]})`:'');
 function paVocabItem(v,n,pool){const o=pool.filter(x=>x[0]!==v[0]&&!lgSame1(x[1],v[1])&&!paClose(x[0],v[0])),ex=[`${pa(v[0])} (${rm(paRom(v[0]))}) = ${paMean(v)}. ${say(v[0])}`];
   if(n%2===0)return paQ(`What does ${pa(v[0])} mean?`,v[1],shuf(o).slice(0,8).map(x=>x[1]),ex);
@@ -599,14 +599,14 @@ const T=[
 {id:'pc1',s:'C',n:'C1 To be',pre:['pc1a'],enc:{pc1a:.5},chk:'You say 20 short English sentences in Punjabi aloud with no errors.',kp:[
  byPerson({n:'"To be" for every person',t:`${pa('ਮੈਂ … ਹਾਂ')} I am · ${pa('ਅਸੀਂ … ਹਾਂ')} we are<br>${pa('ਤੂੰ … ਹੈਂ')} · ${pa('ਤੁਸੀਂ … ਹੋ')} you are<br>${pa('ਉਹ … ਹੈ')} he or she is · ${pa('ਉਹ … ਹਨ')} they are<br>The verb goes last: ${pa('ਮੈਂ ਘਰ ਵਿੱਚ ਹਾਂ')}, I am at home. "Not" is ${pa('ਨਹੀਂ')}, just before the verb: ${pa('ਮੈਂ ਘਰ ਵਿੱਚ ਨਹੀਂ ਹਾਂ')}.<br>Someone you respect also takes ${pa('ਹਨ')}: ${pa('ਦਾਦੀ ਜੀ ਘਰ ਵਿੱਚ ਹਨ')}, Grandma is at home.`,g:()=>asQ(genC1())}),
  {n:'"My, your…"',t:`${pa('ਮੇਰਾ')} my · ${pa('ਤੇਰਾ')} your (${pa('ਤੂੰ')}) · ${pa('ਤੁਹਾਡਾ')} your (${pa('ਤੁਸੀਂ')}) · ${pa('ਸਾਡਾ')} our · ${pa('ਉਸ ਦਾ')} his, her · ${pa('ਉਨ੍ਹਾਂ ਦਾ')} their.`,
-  g:()=>{const P=[['my','ਮੇਰਾ'],['your (to a friend)','ਤੇਰਾ'],['your (to an elder)','ਤੁਹਾਡਾ'],['his','ਉਸ ਦਾ'],['her','ਉਸ ਦਾ'],['our','ਸਾਡਾ'],['their','ਉਨ੍ਹਾਂ ਦਾ']],N=[['ਨਾਂ','name'],['ਘਰ','house'],['ਭਰਾ','brother'],['ਕਮਰਾ','room'],['ਦੋਸਤ','friend (a man)'],['ਪਿੰਡ','village']],p=pick(P),n=pick(N),right=`${p[1]} ${n[0]}`;
+  g:()=>{const P=[['my','ਮੇਰਾ'],['your (to a friend)','ਤੇਰਾ'],['your (to an elder)','ਤੁਹਾਡਾ'],['his (a boy)','ਉਸ ਦਾ'],['her (a girl)','ਉਸ ਦਾ'],['our','ਸਾਡਾ'],['their','ਉਨ੍ਹਾਂ ਦਾ']],N=[['ਨਾਂ','name'],['ਘਰ','house'],['ਭਰਾ','brother'],['ਕਮਰਾ','room'],['ਦੋਸਤ','friend (a man)'],['ਪਿੰਡ','village']],p=pick(P),n=pick(N),right=`${p[1]} ${n[0]}`;
    return paQ(`"${p[0]} ${n[1]}" in Punjabi?`,right,P.filter(x=>x[1]!==p[1]).map(x=>`${x[1]} ${n[0]}`),[`${p[0]} = ${pa(p[1])}: ${pa(right)} (${rm(paRom(right))}).`])}},
  {n:'Whole sentences',t:`${pa('ਕੀ')} means what: ${pa('ਇਹ ਕੀ ਹੈ?')} What is this?<br>At the start it makes a yes/no question: ${pa('ਕੀ ਤੁਸੀਂ ਤਿਆਰ ਹੋ?')} Are you ready?`,
   g:paBank([[SAY+'<b>What is your name?</b> (to an elder)','ਤੁਹਾਡਾ ਨਾਂ ਕੀ ਹੈ?',['ਤੇਰਾ ਨਾਂ ਕੀ ਹੈ?','ਤੁਹਾਡਾ ਨਾਂ ਕਿੱਥੇ ਹੈ?','ਤੁਸੀਂ ਨਾਂ ਕੀ ਹੋ?'],'To an elder, "your" is ਤੁਹਾਡਾ; "what" is ਕੀ.'],
    [SAY+'<b>My name is Aman.</b>','ਮੇਰਾ ਨਾਂ ਅਮਨ ਹੈ।',['ਮੈਂ ਨਾਂ ਅਮਨ ਹੈ।','ਮੇਰਾ ਨਾਂ ਅਮਨ ਹਾਂ।','ਸਾਡਾ ਨਾਂ ਅਮਨ ਹੈ।'],'The name "is": ਹੈ.'],
    [SAY+'<b>This is my house.</b>','ਇਹ ਮੇਰਾ ਘਰ ਹੈ।',['ਉਹ ਤੇਰਾ ਘਰ ਹੈ।','ਇਹ ਮੇਰਾ ਘਰ ਹਾਂ।','ਇਹ ਮੈਂ ਘਰ ਹੈ।'],'ਇਹ = this, close by.'],
    [SAY+'<b>Are you ready?</b> (to an elder)','ਕੀ ਤੁਸੀਂ ਤਿਆਰ ਹੋ?',['ਕੀ ਤੁਸੀਂ ਤਿਆਰ ਹੈਂ?','ਕੀ ਤੂੰ ਤਿਆਰ ਹੋ?','ਕੀ ਤੁਸੀਂ ਤਿਆਰ ਹਨ?'],'ਤੁਸੀਂ takes ਹੋ.'],
-   [SAY+"<b>He isn't here.</b>",'ਉਹ ਇੱਥੇ ਨਹੀਂ ਹੈ।',['ਉਹ ਨਹੀਂ ਇੱਥੇ ਹੈ।','ਉਹ ਇੱਥੇ ਹੈ ਨਹੀਂ।','ਉਹ ਇੱਥੇ ਨਹੀਂ ਹੋ।'],'ਨਹੀਂ goes just before ਹੈ.'],
+   [SAY+"<b>He isn't here.</b>",'ਉਹ ਇੱਥੇ ਨਹੀਂ ਹੈ।',['ਉਹ ਨਹੀਂ ਇੱਥੇ ਹੈ।','ਉਹ ਇੱਥੇ ਨਹੀਂ ਹਾਂ।','ਉਹ ਇੱਥੇ ਨਹੀਂ ਹੋ।'],'ਨਹੀਂ goes just before ਹੈ.'],
    [SAY+'<b>We are friends.</b>','ਅਸੀਂ ਦੋਸਤ ਹਾਂ।',['ਅਸੀਂ ਦੋਸਤ ਹਨ।','ਅਸੀਂ ਦੋਸਤ ਹੋ।','ਸਾਡਾ ਦੋਸਤ ਹਾਂ।'],'ਅਸੀਂ takes ਹਾਂ, like ਮੈਂ.'],
    [SAY+'<b>Where are you?</b> (to a friend)','ਤੂੰ ਕਿੱਥੇ ਹੈਂ?',['ਤੂੰ ਕਿੱਥੇ ਹੋ?','ਤੂੰ ਕਿੱਥੇ ਹਾਂ?','ਤੁਸੀਂ ਕਿੱਥੇ ਹੈਂ?'],'ਤੂੰ takes ਹੈਂ.'],
    [SAY+'<b>They are at home.</b>','ਉਹ ਘਰ ਵਿੱਚ ਹਨ।',['ਉਹ ਘਰ ਵਿੱਚ ਹੈ।','ਉਹ ਘਰ ਵਿੱਚ ਹੋ।','ਉਹ ਘਰ ਵਿੱਚ ਹਾਂ।'],'ਉਹ is "he", "she" or "they"; ਹਨ makes it "they".']])}]},
@@ -661,7 +661,7 @@ const T=[
    return paQ(`${SAY}<b>${enProg(v,p,f)}</b>${enCue(p,f)}`,right,[`${p.pa} ${v.o} ${paProg(v,p.k,!f)}`,`${p.pa} ${v.o} ${paPres(v,p.k,f)}`,...PA_PR.filter(x=>PA_AUX[x.k]!==PA_AUX[p.k]).map(x=>`${p.pa} ${v.o} ${v.g} ${paRah(p.k,f)} ${PA_AUX[x.k]}`)],[`${whyEnd(p.k,f)}: ${pa(paRah(p.k,f))}, then ${pa(PA_AUX[p.k])}.`,`${pa(right)}.`])}}),
  byPerson({n:'"Don\'t": ਨਹੀਂ',t:`${pa('ਨਹੀਂ')} goes before the verb, and ${pa('ਹਾਂ / ਹੈ / ਹਨ')} usually drops:<br>${pa('ਮੈਂ ਚਾਹ ਨਹੀਂ ਪੀਂਦਾ')}, I don't drink tea (a man).`,
   g:()=>{const v=pick(PA_V),p=pickPr(),f=paF(p),right=`${p.pa} ${v.o} ${paNeg(v,p.k,f)}`;
-   return paQ(`${SAY}<b>${enNeg(v,p,f)}</b>${enCue(p,f)}`,right,[`${p.pa} ${v.o} ${paNeg(v,p.k,!f)}`,`${p.pa} ਨਹੀਂ ${v.o} ${paPres(v,p.k,f)}`,`${p.pa} ${v.o} ${paPresV(v,p.k,f)} ਨਹੀਂ`],[`${pa('ਨਹੀਂ')} before the verb, and "to be" drops.`,`${pa(right)}.`])}},[],1)]},
+   return paQ(`${SAY}<b>${enNeg(v,p,f)}</b>${enCue(p,f)}`,right,[`${p.pa} ${v.o} ${paNeg(v,p.k,!f)}`,`${p.pa} ਨਹੀਂ ${v.o} ${paPres(v,p.k,f)}`,`${p.pa} ${v.o} ਨਹੀਂ ${PA_AUX[p.k]}`],[`${pa('ਨਹੀਂ')} before the verb, and "to be" drops.`,`${pa(right)}.`])}},[],1)]},
 {id:'pc4c',s:'C',n:'C4c ਮੈਨੂੰ: liking, knowing, having',pre:['pc2','pc4'],enc:{pc2:.4,pc4:.3},chk:'You tell a relative 5 things you like, know or have, without stopping to think.',kp:[
  ckp('"To me": ਮੈਨੂੰ, ਤੈਨੂੰ…',`Many feelings are said "to me": ${pa('ਮੈਨੂੰ ਚਾਹ ਪਸੰਦ ਹੈ')}, I like tea.<br>${pa('ਮੈਂ')} → ${pa('ਮੈਨੂੰ')} · ${pa('ਤੂੰ')} → ${pa('ਤੈਨੂੰ')} · ${pa('ਅਸੀਂ')} → ${pa('ਸਾਨੂੰ')} · ${pa('ਤੁਸੀਂ')} → ${pa('ਤੁਹਾਨੂੰ')} · ${pa('ਉਹ')} → ${pa('ਉਸ ਨੂੰ')} (him, her), ${pa('ਉਨ੍ਹਾਂ ਨੂੰ')} (them).`,
   [['ਮੈਨੂੰ','me'],['ਤੈਨੂੰ','you (a friend)'],['ਸਾਨੂੰ','us'],['ਤੁਹਾਨੂੰ','you (an elder)'],['ਉਸ ਨੂੰ','him / her'],['ਉਨ੍ਹਾਂ ਨੂੰ','them']],(x,k)=>{const D=[['ਮੈਨੂੰ','me'],['ਤੈਨੂੰ','you (a friend)'],['ਸਾਨੂੰ','us'],['ਤੁਹਾਨੂੰ','you (an elder)'],['ਉਸ ਨੂੰ','him / her'],['ਉਨ੍ਹਾਂ ਨੂੰ','them']];
@@ -699,7 +699,7 @@ const T=[
    ['<b>What should I do?</b>','ਮੈਨੂੰ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ?',['ਮੈਂ ਕੀ ਕਰਨਾ ਚਾਹੀਦਾ ਹਾਂ?','ਮੈਨੂੰ ਕੀ ਕਰਦਾ ਚਾਹੀਦਾ ਹੈ?','ਮੇਰਾ ਕੀ ਕਰਨਾ ਚਾਹੀਦੀ ਹੈ?'],'ਮੈਨੂੰ + ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ.']])}]},
 {id:'pc5',s:'C',n:'C5 Past: was, went, came',pre:['pc3','pc4b'],enc:{pc3:.5,pc4b:.4,pc4:.3},chk:'You say where you were and where you went yesterday, in 6 sentences.',kp:[
  {n:'Was: ਸੀ and ਸਨ',t:`${pa('ਸੀ')} is "was" for almost everyone: ${pa('ਮੈਂ ਘਰ ਸੀ')}, I was at home. It doesn't change for men and women.<br>"They", and anyone you respect, take ${pa('ਸਨ')}: ${pa('ਉਹ ਘਰ ਸਨ')}, they were at home · ${pa('ਦਾਦੀ ਜੀ ਘਰ ਸਨ')}, Grandma was at home.`,
-  g:()=>{const S=[['ਮੈਂ','I was','ਸੀ'],['ਤੂੰ','You were','ਸੀ',' (to a friend)'],['ਉਹ','He was','ਸੀ'],['ਉਹ','She was','ਸੀ'],['ਉਹ','They were','ਸਨ'],['ਦਾਦੀ ਜੀ','Grandma was','ਸਨ'],['ਬੱਚੇ','The children were','ਸਨ'],['ਅਸੀਂ','We were','ਸੀ']],s=pick(S),c=pick([['ਘਰ ਵਿੱਚ','at home'],['ਬਿਮਾਰ','ill'],['ਉੱਥੇ','there'],['ਪਿੰਡ ਵਿੱਚ','in the village']]),right=`${s[0]} ${c[0]} ${s[2]}`;
+  g:()=>{const S=[['ਮੈਂ','I was','ਸੀ'],['ਤੂੰ','You were','ਸੀ',' (to a friend)'],['ਉਹ','He was','ਸੀ',' (a boy)'],['ਉਹ','She was','ਸੀ',' (a girl)'],['ਉਹ','They were','ਸਨ'],['ਦਾਦੀ ਜੀ','Grandma was','ਸਨ'],['ਬੱਚੇ','The children were','ਸਨ'],['ਅਸੀਂ','We were','ਸੀ']],s=pick(S),c=pick([['ਘਰ ਵਿੱਚ','at home'],['ਬਿਮਾਰ','ill'],['ਉੱਥੇ','there'],['ਪਿੰਡ ਵਿੱਚ','in the village']]),right=`${s[0]} ${c[0]} ${s[2]}`;
    return mcq(`${SAY}<b>${s[1]} ${c[1]}.</b>${s[3]||''}`,right,[...new Set(['ਸੀ','ਸਨ','ਹੈ','ਹਨ'])].filter(x=>x!==s[2]).map(x=>`${s[0]} ${c[0]} ${x}`),[s[2]==='ਸਨ'?`Several people, or respect: ${pa('ਸਨ')}.`:`${pa('ਸੀ')}.`,`${pa(right)}.`])}},
  {n:'Went, came, sat',t:`With no object, the past agrees with the <b>subject</b>:<br>${pa('ਮੈਂ ਗਿਆ')} I went (a man) · ${pa('ਮੈਂ ਗਈ')} (a woman) · ${pa('ਉਹ ਗਏ')} they went · ${pa('ਕੁੜੀਆਂ ਗਈਆਂ')} the girls went.<br>${pa('ਆਇਆ, ਆਈ, ਆਏ, ਆਈਆਂ')} came · ${pa('ਬੈਠਾ, ਬੈਠੀ')} sat · ${pa('ਉੱਠਿਆ, ਉੱਠੀ')} got up · ${pa('ਹੱਸਿਆ, ਹੱਸੀ')} laughed.<br>${pa('ਸੌਣਾ')} → ${pa('ਸੁੱਤਾ, ਸੁੱਤੀ, ਸੁੱਤੇ, ਸੁੱਤੀਆਂ')} slept.`,g:()=>asQ(genC5i())}]},
 {id:'pc5b',s:'C',n:'C5b Past with an object: ਨੇ',pre:['pc5'],enc:{pc5:.4,pc3:.4},chk:'You tell someone what you ate, read and did yesterday, without stopping.',kp:[
@@ -709,7 +709,7 @@ const T=[
  {n:'The verb agrees with the object',t:`"I ate the roti" is ${pa('ਮੈਂ ਰੋਟੀ ਖਾਧੀ')}, whoever "I" is: ${pa('ਰੋਟੀ')} is feminine. ${pa('ਮੈਂ ਕੇਲਾ ਖਾਧਾ')}: ${pa('ਕੇਲਾ')} is masculine.<br>He, she, they and names take ${pa('ਨੇ')}: ${pa('ਉਸ ਨੇ')} · ${pa('ਉਨ੍ਹਾਂ ਨੇ')} · ${pa('ਅਮਨ ਨੇ')}.<br>${pa('ਮੈਂ, ਤੂੰ, ਅਸੀਂ, ਤੁਸੀਂ')} <b>never</b> take ${pa('ਨੇ')}.<br>Masculine: ${pa('ਦੁੱਧ, ਕੰਮ, ਅਖ਼ਬਾਰ')}. Feminine: ${pa('ਚਾਹ, ਕਿਤਾਬ, ਫ਼ਿਲਮ')}. ${pa('ਚੌਲ')}, rice, is plural: ${pa('ਮੈਂ ਚੌਲ ਖਾਧੇ')}.`,g:()=>asQ(genC5t())},
  {n:'ਨੇ or not?',t:`${pa('ਨੇ')} needs two things: a past verb with an object, and someone other than I, we or you.<br>${pa('ਉਹ ਆਇਆ')} he came · ${pa('ਉਸ ਨੇ ਚਾਹ ਪੀਤੀ')} he drank tea · ${pa('ਅਸੀਂ ਚਾਹ ਪੀਤੀ')} we drank tea.`,
   g:paBank([['<b>She went home.</b>','ਉਹ ਘਰ ਗਈ।',['ਉਸ ਨੇ ਘਰ ਗਈ।','ਉਹ ਨੇ ਘਰ ਗਈ।','ਉਹ ਘਰ ਗਿਆ।'],'ਜਾਣਾ has no object: no ਨੇ.'],
-   ['<b>She read the book.</b>','ਉਸ ਨੇ ਕਿਤਾਬ ਪੜ੍ਹੀ।',['ਉਹ ਕਿਤਾਬ ਪੜ੍ਹੀ।','ਉਸ ਨੇ ਕਿਤਾਬ ਪੜ੍ਹਿਆ।','ਉਹ ਨੇ ਕਿਤਾਬ ਪੜ੍ਹੀ।'],'With an object: ਉਸ ਨੇ.'],
+   ['<b>She read the book.</b>','ਉਸ ਨੇ ਕਿਤਾਬ ਪੜ੍ਹੀ।',['ਉਹ ਕਿਤਾਬ ਪੜ੍ਹੀ।','ਉਸ ਨੇ ਕਿਤਾਬ ਪੜ੍ਹਿਆ।','ਉਸ ਨੂੰ ਕਿਤਾਬ ਪੜ੍ਹੀ।'],'With an object: ਉਸ ਨੇ.'],
    ['<b>We drank tea.</b>','ਅਸੀਂ ਚਾਹ ਪੀਤੀ।',['ਅਸੀਂ ਨੇ ਚਾਹ ਪੀਤੀ।','ਅਸੀਂ ਚਾਹ ਪੀਤਾ।','ਅਸੀਂ ਚਾਹ ਪੀਤੇ।'],'ਅਸੀਂ never takes ਨੇ.'],
    ['<b>Aman came late.</b> (a man)','ਅਮਨ ਦੇਰ ਨਾਲ ਆਇਆ।',['ਅਮਨ ਨੇ ਦੇਰ ਨਾਲ ਆਇਆ।','ਅਮਨ ਨੂੰ ਦੇਰ ਨਾਲ ਆਇਆ।','ਅਮਨ ਦੇਰ ਨਾਲ ਆਈ।'],'ਆਉਣਾ has no object: no ਨੇ.'],
    ['<b>Mum made rotis.</b>','ਮਾਂ ਨੇ ਰੋਟੀਆਂ ਬਣਾਈਆਂ।',['ਮਾਂ ਰੋਟੀਆਂ ਬਣਾਈਆਂ।','ਮਾਂ ਨੇ ਰੋਟੀਆਂ ਬਣਾਈ।','ਮਾਂ ਨੇ ਰੋਟੀਆਂ ਬਣਾਇਆ।'],'ਮਾਂ ਨੇ; ਰੋਟੀਆਂ is feminine plural.'],
@@ -836,7 +836,7 @@ const T=[
 {id:'pw5',s:'W',n:'W5 Fix the mistake',pre:['pc4d','pc6','pw4'],enc:{pc4d:.4,pc5b:.4,pw4:.5},chk:'A relative reads 5 sentences you wrote and finds no grammar mistakes.',kp:[
  {n:'Spot and fix the mistake',t:`Each sentence has <b>one</b> mistake. Pick the corrected version.<br>${pa('ਕਿੱਥੇ ਜਾ ਰਹੇ ਹੋ')} where are you going`,
   g:paBank([['ਮੈਂ ਨੇ ਰੋਟੀ ਖਾਧੀ।','ਮੈਂ ਰੋਟੀ ਖਾਧੀ।',['ਮੈਂ ਨੇ ਰੋਟੀ ਖਾਧਾ।','ਮੈਨੂੰ ਰੋਟੀ ਖਾਧੀ।'],'ਮੈਂ never takes ਨੇ.'],
-   ['ਮੇਰਾ ਭੈਣ ਡਾਕਟਰ ਹੈ।','ਮੇਰੀ ਭੈਣ ਡਾਕਟਰ ਹੈ।',['ਮੇਰੇ ਭੈਣ ਡਾਕਟਰ ਹੈ।','ਮੇਰੀ ਭੈਣ ਡਾਕਟਰ ਹਨ।'],'ਭੈਣ is feminine: ਮੇਰੀ.'],
+   ['ਮੇਰਾ ਭੈਣ ਡਾਕਟਰ ਹੈ।','ਮੇਰੀ ਭੈਣ ਡਾਕਟਰ ਹੈ।',['ਮੇਰੇ ਭੈਣ ਡਾਕਟਰ ਹੈ।','ਮੇਰੀ ਭੈਣ ਡਾਕਟਰ ਹਾਂ।'],'ਭੈਣ is feminine: ਮੇਰੀ.'],
    ['ਤੁਸੀਂ ਕਿੱਥੇ ਜਾ ਰਿਹਾ ਹੈ?','ਤੁਸੀਂ ਕਿੱਥੇ ਜਾ ਰਹੇ ਹੋ?',['ਤੁਸੀਂ ਕਿੱਥੇ ਜਾ ਰਿਹਾ ਹੋ?','ਤੁਸੀਂ ਕਿੱਥੇ ਜਾ ਰਹੇ ਹਨ?'],'ਤੁਸੀਂ: ਰਹੇ ਹੋ.'],
    ['ਮੈਨੂੰ ਚਾਹ ਚਾਹੀਦਾ ਹੈ।','ਮੈਨੂੰ ਚਾਹ ਚਾਹੀਦੀ ਹੈ।',['ਮੈਂ ਚਾਹ ਚਾਹੀਦੀ ਹਾਂ।','ਮੈਨੂੰ ਚਾਹ ਚਾਹੀਦੇ ਹਨ।'],'ਚਾਹ is feminine: ਚਾਹੀਦੀ.'],
    ['ਉਹ ਕਮਰਾ ਵਿੱਚ ਹੈ।','ਉਹ ਕਮਰੇ ਵਿੱਚ ਹੈ।',['ਉਹ ਕਮਰੀ ਵਿੱਚ ਹੈ।','ਉਹ ਕਮਰਾ ਵਿੱਚ ਹਨ।'],'Before ਵਿੱਚ, ਕਮਰਾ becomes ਕਮਰੇ.'],
@@ -890,7 +890,7 @@ const T=[
  {n:'Your life, your family, your plans',chunk:5,t:`Say each one aloud first.`,
   g:paBank([['"I live in London." (a woman)','ਮੈਂ ਲੰਡਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹਾਂ।',['ਮੈਂ ਲੰਡਨ ਵਿੱਚ ਰਹਿੰਦਾ ਹਾਂ।','ਮੈਂ ਲੰਡਨ ਨੂੰ ਰਹਿੰਦੀ ਹਾਂ।','ਮੈਨੂੰ ਲੰਡਨ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ।'],'A woman: ਰਹਿੰਦੀ.'],
    ['"I understand Punjabi, but I speak only a little." (a man)','ਮੈਨੂੰ ਪੰਜਾਬੀ ਸਮਝ ਆਉਂਦੀ ਹੈ, ਪਰ ਮੈਂ ਥੋੜ੍ਹੀ ਬੋਲਦਾ ਹਾਂ।',['ਮੈਂ ਪੰਜਾਬੀ ਸਮਝ ਆਉਂਦੀ ਹਾਂ, ਪਰ ਮੈਂ ਥੋੜ੍ਹੀ ਬੋਲਦਾ ਹਾਂ।','ਮੈਨੂੰ ਪੰਜਾਬੀ ਸਮਝ ਆਉਂਦੀ ਹੈ, ਪਰ ਮੈਂ ਥੋੜ੍ਹੀ ਬੋਲਦੀ ਹਾਂ।','ਮੈਨੂੰ ਪੰਜਾਬੀ ਸਮਝ ਆਉਂਦੀ ਹੈ, ਇਸ ਲਈ ਮੈਂ ਥੋੜ੍ਹੀ ਬੋਲਦਾ ਹਾਂ।'],'ਮੈਨੂੰ … ਸਮਝ ਆਉਂਦੀ ਹੈ; a man: ਬੋਲਦਾ.'],
-   ['"I want to talk to my grandmother in Punjabi." (a woman)','ਮੈਂ ਦਾਦੀ ਜੀ ਨਾਲ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦੀ ਹਾਂ।',['ਮੈਂ ਦਾਦੀ ਜੀ ਤੋਂ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦੀ ਹਾਂ।','ਮੈਂ ਦਾਦੀ ਜੀ ਨਾਲ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦਾ ਹਾਂ।','ਮੈਂ ਦਾਦੀ ਜੀ ਨਾਲ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰਦੀ ਚਾਹੁੰਦੀ ਹਾਂ।'],'You talk ਨਾਲ (with) someone; ਚਾਹੁਣਾ = to want.'],
+   ['"I want to talk to my grandmother in Punjabi." (a woman)','ਮੈਂ ਦਾਦੀ ਜੀ ਨਾਲ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰਨੀ ਚਾਹੁੰਦੀ ਹਾਂ।',['ਮੈਂ ਦਾਦੀ ਜੀ ਤੋਂ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰਨੀ ਚਾਹੁੰਦੀ ਹਾਂ।','ਮੈਂ ਦਾਦੀ ਜੀ ਨਾਲ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰਨੀ ਚਾਹੁੰਦਾ ਹਾਂ।','ਮੈਂ ਦਾਦੀ ਜੀ ਨਾਲ ਪੰਜਾਬੀ ਵਿੱਚ ਗੱਲ ਕਰਦੀ ਚਾਹੁੰਦੀ ਹਾਂ।'],'You talk ਨਾਲ (with) someone; ਚਾਹੁਣਾ = to want.'],
    ['"I work in an office." (a man)','ਮੈਂ ਦਫ਼ਤਰ ਵਿੱਚ ਕੰਮ ਕਰਦਾ ਹਾਂ।',['ਮੈਂ ਦਫ਼ਤਰ ਵਿੱਚ ਕੰਮ ਕਰਦੀ ਹਾਂ।','ਮੈਂ ਦਫ਼ਤਰ ਨੂੰ ਕੰਮ ਕਰਦਾ ਹਾਂ।','ਮੈਨੂੰ ਦਫ਼ਤਰ ਵਿੱਚ ਕੰਮ ਕਰਦਾ ਹੈ।'],'ਦਫ਼ਤਰ = office.'],
    ['"My family is from Punjab."','ਮੇਰਾ ਪਰਿਵਾਰ ਪੰਜਾਬ ਤੋਂ ਹੈ।',['ਮੇਰੀ ਪਰਿਵਾਰ ਪੰਜਾਬ ਤੋਂ ਹੈ।','ਮੇਰਾ ਪਰਿਵਾਰ ਪੰਜਾਬ ਨੂੰ ਹੈ।','ਮੈਂ ਪਰਿਵਾਰ ਪੰਜਾਬ ਤੋਂ ਹਾਂ।'],'ਪਰਿਵਾਰ is masculine; from = ਤੋਂ.'],
    ['"Yesterday I went to my uncle\'s house." (a woman)','ਕੱਲ੍ਹ ਮੈਂ ਚਾਚਾ ਜੀ ਦੇ ਘਰ ਗਈ।',['ਕੱਲ੍ਹ ਮੈਂ ਨੇ ਚਾਚਾ ਜੀ ਦੇ ਘਰ ਗਈ।','ਕੱਲ੍ਹ ਮੈਂ ਚਾਚਾ ਜੀ ਦੇ ਘਰ ਗਿਆ।','ਕੱਲ੍ਹ ਮੈਂ ਚਾਚਾ ਜੀ ਦੇ ਘਰ ਜਾਵਾਂਗੀ।'],'A woman: ਗਈ.'],
